@@ -24,12 +24,21 @@ class AuthController extends Controller
         $attempt = Auth::attempt($credentials);
         if($attempt){
             $request->session()->regenerate();
-            return $request->route('/');
+            return redirect()->route('index');
         }
 
 
         return back()->with([
             'error'=>'неверные данные'
         ]);
+    }
+
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/');
     }
 }
